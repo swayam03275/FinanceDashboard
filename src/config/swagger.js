@@ -36,6 +36,17 @@ const swaggerOptions = {
           },
         },
       },
+      "/api/health": {
+        get: {
+          tags: ["Health"],
+          summary: "Authenticated health check",
+          security: [{ bearerAuth: [] }],
+          responses: {
+            200: { description: "Authenticated service health" },
+            401: { description: "Unauthorized" },
+          },
+        },
+      },
       "/api/auth/register": {
         post: {
           tags: ["Auth"],
@@ -181,6 +192,59 @@ const swaggerOptions = {
           },
         },
       },
+      "/api/users/{id}": {
+        get: {
+          tags: ["Users"],
+          summary: "Get user by id (admin)",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            200: { description: "User details" },
+            404: { description: "User not found" },
+          },
+        },
+        patch: {
+          tags: ["Users"],
+          summary: "Update user by id (admin)",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            200: { description: "User updated" },
+            404: { description: "User not found" },
+          },
+        },
+        delete: {
+          tags: ["Users"],
+          summary: "Delete user by id (admin)",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            204: { description: "User deleted" },
+            404: { description: "User not found" },
+          },
+        },
+      },
       "/api/records": {
         get: {
           tags: ["Records"],
@@ -210,6 +274,59 @@ const swaggerOptions = {
           security: [{ bearerAuth: [] }],
           responses: {
             201: { description: "Record created" },
+          },
+        },
+      },
+      "/api/records/{id}": {
+        get: {
+          tags: ["Records"],
+          summary: "Get record by id",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            200: { description: "Record details" },
+            404: { description: "Record not found" },
+          },
+        },
+        patch: {
+          tags: ["Records"],
+          summary: "Update record by id",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            200: { description: "Record updated" },
+            404: { description: "Record not found" },
+          },
+        },
+        delete: {
+          tags: ["Records"],
+          summary: "Soft delete record by id",
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            204: { description: "Record deleted" },
+            404: { description: "Record not found" },
           },
         },
       },
